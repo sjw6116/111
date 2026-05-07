@@ -34,6 +34,6 @@ def py_grpc_run_time_type_check_test(name, srcs, **kwargs):
         name = name,
         srcs = srcs + ["//bazel:_run_time_type_check_main"],
         main = "//bazel:_run_time_type_check_main.py",
-        args = [name],  # Pass the test module name
+        args = [name, "."],  # Pass the test module name
         **test_kwargs
     )
