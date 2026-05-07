@@ -68,16 +68,21 @@ signal.signal(signal.SIGTERM, debug)
 
 
 class SingleLoader:
-    def __init__(self, pattern: str, unittest_path: str = None):
+    def __init__(self, pattern: str, unittest_path: str):
         loader = unittest.TestLoader()
         self.suite = unittest.TestSuite()
         tests = []
         for importer, module_name, is_package in pkgutil.walk_packages([unittest_path]):
             if pattern in module_name:
-                spec = importer.find_spec(module_name)
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                tests.append(loader.loadTestsFromModule(module))
+                try:
+                    spec = importer.find_spec(module_name)
+                    if spec is not None:
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        tests.append(loader.loadTestsFromModule(module))
+                except Exception as e:
+                    raise AssertionError(f"Error loading module"{module_name}: {e})
+                
         if len(tests) != 1:
             raise AssertionError("Expected only 1 test module. Found {}".format(tests))
         self.suite.addTest(tests[0])
@@ -90,6 +95,7 @@ if __name__ == "__main__":
 
     if len(sys.argv) != 3:
         print(f"USAGE: {sys.argv[0]} TARGET_MODULE", file=sys.stderr)
+        sys.exit(1)
 
     target_module = sys.argv[1]
     unittest_path = sys.argv[2]

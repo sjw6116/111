@@ -64,7 +64,7 @@ class SingleLoader:
                     raise AssertionError(f"Error loading module {module_name}: {e}")
                 
         if len(tests) != 1:
-            raise AssertionError("Expected only 1 test module.  Found {}".format(tests))
+            raise AssertionError("Expected only 1 test module.  Found {len(tests)} matches for pattern '{pattern}': {tests}")
         self.suite.addTest(tests[0])    
 
 def _convert_select_pattern(pattern):
@@ -100,7 +100,7 @@ def _arg_parser() -> argparse.ArgumentParser:
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         print(f"USAGE: {sys.argv[0]} TARGET_MODULE [TEST_ARGS]", file=sys.stderr)
         sys.exit(1)
 
@@ -108,7 +108,7 @@ def main():
     unittest_path = sys.argv[2]
 
     # Optional test args the rest.
-    parsed_args = _arg_parser().parse_args(sys.argv[1:])
+    parsed_args = _arg_parser().parse_args(sys.argv[3:])
     test_kwargs = vars(parsed_args)
 
     if test_kwargs["verbosity"] is None:
