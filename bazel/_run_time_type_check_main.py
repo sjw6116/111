@@ -64,7 +64,7 @@ class SingleLoader:
                     raise AssertionError(f"Error loading module {module_name}: {e}")
                 
         if len(tests) != 1:
-            raise AssertionError("Expected only 1 test module.  Found {len(tests)} matches for pattern '{pattern}': {tests}")
+            raise AssertionError(f"Expected only 1 test module.  Found {len(tests)} matches for pattern '{pattern}': {tests}")
         self.suite.addTest(tests[0])    
 
 def _convert_select_pattern(pattern):

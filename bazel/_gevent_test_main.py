@@ -81,7 +81,7 @@ class SingleLoader:
                         spec.loader.exec_module(module)
                         tests.append(loader.loadTestsFromModule(module))
                 except Exception as e:
-                    raise AssertionError(f"Error loading module"{module_name}: {e})
+                    raise AssertionError(f"Error loading module{module_name}: {e}")
                 
         if len(tests) != 1:
             raise AssertionError("Expected only 1 test module. Found {}".format(tests))
